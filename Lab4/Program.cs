@@ -2,39 +2,27 @@
 
 namespace Lab4;
 
-class Car
+class Animal
 {
-    public string model;
-    public string color;
-    public int year;
-
-    public void Display()
+    public virtual void animalSound()
     {
-        Console.WriteLine("Car Details:");
-        Console.WriteLine("Model: " + model);
-        Console.WriteLine("Color: " + color);
-        Console.WriteLine("Year: " + year);
+        Console.WriteLine("The animal makes a sound");
     }
+}
 
-    public void Start()
+class Cat : Animal
+{
+    public override void animalSound()
     {
-        Console.WriteLine("The car is starting.");
+        Console.WriteLine("The cat says: Meow");
     }
+}
 
-    public void Drive(int miles)
+class Dog : Animal
+{
+    public override void animalSound()
     {
-        Console.WriteLine("The car drove " + miles + " miles.");
-    }
-
-    public string GetDescription()
-    {
-        return year + " " + color + " " + model;
-    }
-
-    public void Repaint(string newColor)
-    {
-        color = newColor;
-        Console.WriteLine("The car has been repainted to " + newColor + ".");
+        Console.WriteLine("The dog says: RUFF RUFF");
     }
 }
 
@@ -42,19 +30,12 @@ class Program
 {
     static void Main(string[] args)
     {
-        Car myCar = new Car();
-        myCar.model = "Civic";
-        myCar.color = "Black";
-        myCar.year = 2020;
+        Animal animal = new Animal();
+        Animal cat = new Cat();
+        Animal dog = new Dog();
 
-        myCar.Display();
-        myCar.Start();
-        myCar.Drive(50);
-
-        string description = myCar.GetDescription();
-        Console.WriteLine(description);
-
-        myCar.Repaint("red");
-        Console.WriteLine("Updated color: " + myCar.color);
+        animal.animalSound();
+        cat.animalSound();
+        dog.animalSound();
     }
 }
